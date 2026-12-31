@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarazed Fonts</title>
+<meta name="description" content="Twenty original open-source typefaces. Type your own text and try them all.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231668c7'/%3E%3Cpath d='M7 8h18v5h-6.500v12h-5V13H7z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Tarazed Sans";src:url("fonts/webfonts/TarazedSans-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Mono";src:url("fonts/webfonts/TarazedMono-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Slab";src:url("fonts/webfonts/TarazedSlab-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Round";src:url("fonts/webfonts/TarazedRound-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Wide";src:url("fonts/webfonts/TarazedWide-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Poster";src:url("fonts/webfonts/TarazedPoster-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Didone";src:url("fonts/webfonts/TarazedDidone-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Deco";src:url("fonts/webfonts/TarazedDeco-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Western";src:url("fonts/webfonts/TarazedWestern-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Varsity";src:url("fonts/webfonts/TarazedVarsity-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Stencil";src:url("fonts/webfonts/TarazedStencil-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Inline";src:url("fonts/webfonts/TarazedInline-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Shadow";src:url("fonts/webfonts/TarazedShadow-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Draft";src:url("fonts/webfonts/TarazedDraft-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Trace";src:url("fonts/webfonts/TarazedTrace-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Marker";src:url("fonts/webfonts/TarazedMarker-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Blackletter";src:url("fonts/webfonts/TarazedBlackletter-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Pixel";src:url("fonts/webfonts/TarazedPixel-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Dot";src:url("fonts/webfonts/TarazedDot-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tarazed Segment";src:url("fonts/webfonts/TarazedSegment-Regular.woff2") format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#10243e;--soft:#4c627e;--rule:#cddbec;--wash:#eef5fd;--blue:#1668c7}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Tarazed Sans",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:28px}
+.top{padding-block:64px 34px;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline}
+h1{font:400 clamp(44px,8vw,88px)/1 "Tarazed Sans",sans-serif;margin:0;letter-spacing:-.02em}
+.top p{margin:0;color:var(--soft);max-width:46ch}
+.bar{position:sticky;top:0;z-index:2;background:var(--wash);border-block:1px solid var(--rule)}
+.bar .wrap{display:flex;gap:14px 28px;align-items:center;padding-block:14px;flex-wrap:wrap}
+.bar input[type=text]{flex:1 1 300px;min-width:0;font:20px/1.3 "Tarazed Sans",sans-serif;color:var(--ink);padding:10px 14px;border:1px solid #9db6d3;border-radius:8px;background:#fff}
+.bar input::placeholder{color:#5d7390}
+.bar label{display:flex;align-items:center;gap:12px;color:var(--soft)}
+.bar output{min-width:3.4em;font-family:"Tarazed Mono",monospace;font-size:15px}
+input[type=range]{accent-color:var(--blue);width:170px}
+.font{border-bottom:1px solid var(--rule);padding:26px 0 30px}
+.font header{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+h2{font-size:17px;font-weight:400;margin:0;min-width:104px;color:var(--ink)}
+.font p{margin:0;color:var(--soft);font-size:16px;flex:1 1 300px}
+.acts{display:flex;gap:18px;font-size:16px}
+.acts a,.acts button{font:inherit;color:var(--blue);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.acts a:hover,.acts button:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.line{font-size:var(--size,72px);line-height:1.3;padding-top:10px;overflow-wrap:anywhere}
+.glyphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));margin-top:18px;border:solid var(--rule);border-width:1px 0 0 1px}
+.glyphs[hidden]{display:none}
+.glyphs span{border:solid var(--rule);border-width:0 1px 1px 0;font-size:30px;line-height:1;height:62px;display:grid;place-items:center;overflow:hidden}
+footer{padding-block:34px 70px;color:var(--soft)}
+footer a{color:var(--blue)}
+@media (max-width:640px){.wrap{padding-inline:18px}.top{padding-block:40px 24px}.font p{flex-basis:100%;order:3}.acts{margin-left:auto}.bar label{width:100%}input[type=range]{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap top">
+  <h1>Tarazed Fonts</h1>
+  <p>Twenty original typefaces, free to use in anything. Type below to see your own words in all of them.</p>
+</div>
+<div class="bar"><div class="wrap">
+  <input type="text" id="text" placeholder="Type your own text" aria-label="Your own text" autocomplete="off" spellcheck="false">
+  <label for="size">Size <input type="range" id="size" min="20" max="160" step="2" value="72"><output id="px">72 px</output></label>
+</div></div>
+<main class="wrap">
+    <article class="font" data-name="Sans" data-sample="Clear for launch">
+      <header><h2>Sans</h2><p>Clean everyday sans for text, labels and menus.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedSans-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Sans'">Clear for launch</div>
+      <div class="glyphs" style="font-family:'Tarazed Sans'" hidden></div>
+    </article>
+    <article class="font" data-name="Mono" data-sample="if (id != 0) { }">
+      <header><h2>Mono</h2><p>Fixed-width coding font with a slashed zero and distinct 1, l and I.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedMono-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Mono'">if (id != 0) { }</div>
+      <div class="glyphs" style="font-family:'Tarazed Mono'" hidden></div>
+    </article>
+    <article class="font" data-name="Slab" data-sample="The Morning Post">
+      <header><h2>Slab</h2><p>Square-serifed workhorse, half typewriter, half poster.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedSlab-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Slab'">The Morning Post</div>
+      <div class="glyphs" style="font-family:'Tarazed Slab'" hidden></div>
+    </article>
+    <article class="font" data-name="Round" data-sample="Bubble Tea">
+      <header><h2>Round</h2><p>Fat, friendly strokes with fully rounded ends.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedRound-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Round'">Bubble Tea</div>
+      <div class="glyphs" style="font-family:'Tarazed Round'" hidden></div>
+    </article>
+    <article class="font" data-name="Wide" data-sample="ORBITER 07">
+      <header><h2>Wide</h2><p>Extended square-round letters with an instrument-panel look.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedWide-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Wide'">ORBITER 07</div>
+      <div class="glyphs" style="font-family:'Tarazed Wide'" hidden></div>
+    </article>
+    <article class="font" data-name="Poster" data-sample="Tonight Only">
+      <header><h2>Poster</h2><p>Tall, tight and heavy, made for headlines.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedPoster-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Poster'">Tonight Only</div>
+      <div class="glyphs" style="font-family:'Tarazed Poster'" hidden></div>
+    </article>
+    <article class="font" data-name="Didone" data-sample="Bon Voyage">
+      <header><h2>Didone</h2><p>High-contrast serif with hairlines and ball terminals.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedDidone-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Didone'">Bon Voyage</div>
+      <div class="glyphs" style="font-family:'Tarazed Didone'" hidden></div>
+    </article>
+    <article class="font" data-name="Deco" data-sample="Grand Hotel">
+      <header><h2>Deco</h2><p>Hairline geometry with low waists and wide round bowls.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedDeco-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Deco'">Grand Hotel</div>
+      <div class="glyphs" style="font-family:'Tarazed Deco'" hidden></div>
+    </article>
+    <article class="font" data-name="Western" data-sample="Wanted Alive">
+      <header><h2>Western</h2><p>Wanted-poster slab with thick feet and thin stems.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedWestern-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Western'">Wanted Alive</div>
+      <div class="glyphs" style="font-family:'Tarazed Western'" hidden></div>
+    </article>
+    <article class="font" data-name="Varsity" data-sample="Home Team 42">
+      <header><h2>Varsity</h2><p>Cut-corner athletic block with slab feet.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedVarsity-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Varsity'">Home Team 42</div>
+      <div class="glyphs" style="font-family:'Tarazed Varsity'" hidden></div>
+    </article>
+    <article class="font" data-name="Stencil" data-sample="FRAGILE No. 6">
+      <header><h2>Stencil</h2><p>Crate-marking letters with real bridges, so every letter and number can be cut out.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedStencil-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Stencil'">FRAGILE No. 6</div>
+      <div class="glyphs" style="font-family:'Tarazed Stencil'" hidden></div>
+    </article>
+    <article class="font" data-name="Inline" data-sample="Cinema Royal">
+      <header><h2>Inline</h2><p>Bold letters with a line engraved down the middle.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedInline-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Inline'">Cinema Royal</div>
+      <div class="glyphs" style="font-family:'Tarazed Inline'" hidden></div>
+    </article>
+    <article class="font" data-name="Shadow" data-sample="Big Top!">
+      <header><h2>Shadow</h2><p>Hollow faces on solid drop blocks. Use it large.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedShadow-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Shadow'">Big Top!</div>
+      <div class="glyphs" style="font-family:'Tarazed Shadow'" hidden></div>
+    </article>
+    <article class="font" data-name="Draft" data-sample="SECTION A-A 1:20">
+      <header><h2>Draft</h2><p>Slanted single-weight lettering from the drawing board.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedDraft-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Draft'">SECTION A-A 1:20</div>
+      <div class="glyphs" style="font-family:'Tarazed Draft'" hidden></div>
+    </article>
+    <article class="font" data-name="Trace" data-sample="VIA GND 3V3">
+      <header><h2>Trace</h2><p>Circuit-board traces: 45-degree corners and a via on every loose end.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedTrace-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Trace'">VIA GND 3V3</div>
+      <div class="glyphs" style="font-family:'Tarazed Trace'" hidden></div>
+    </article>
+    <article class="font" data-name="Marker" data-sample="back in 5 minutes">
+      <header><h2>Marker</h2><p>Felt-pen handwriting. Three versions of every letter rotate as you type.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedMarker-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Marker'">back in 5 minutes</div>
+      <div class="glyphs" style="font-family:'Tarazed Marker'" hidden></div>
+    </article>
+    <article class="font" data-name="Blackletter" data-sample="Guild of Smiths">
+      <header><h2>Blackletter</h2><p>Broad-nib gothic with diamond feet.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedBlackletter-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Blackletter'">Guild of Smiths</div>
+      <div class="glyphs" style="font-family:'Tarazed Blackletter'" hidden></div>
+    </article>
+    <article class="font" data-name="Pixel" data-sample="PRESS START">
+      <header><h2>Pixel</h2><p>Chunky two-pixel strokes. Sharpest at multiples of 10 px.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedPixel-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Pixel'">PRESS START</div>
+      <div class="glyphs" style="font-family:'Tarazed Pixel'" hidden></div>
+    </article>
+    <article class="font" data-name="Dot" data-sample="DEPART 07:15">
+      <header><h2>Dot</h2><p>5 x 7 LED matrix, one round lamp per dot.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedDot-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Dot'">DEPART 07:15</div>
+      <div class="glyphs" style="font-family:'Tarazed Dot'" hidden></div>
+    </article>
+    <article class="font" data-name="Segment" data-sample="12:45:08 UTC">
+      <header><h2>Segment</h2><p>Sixteen-segment display. Lowercase types capitals.</p>
+        <div class="acts"><button type="button" aria-expanded="false">All characters</button><a href="fonts/ttf/TarazedSegment-Regular.ttf" download>Download TTF</a></div></header>
+      <div class="line" style="font-family:'Tarazed Segment'">12:45:08 UTC</div>
+      <div class="glyphs" style="font-family:'Tarazed Segment'" hidden></div>
+    </article>
+</main>
+<footer class="wrap">Licensed under the <a href="OFL.txt">SIL Open Font License 1.1</a>. Every font is generated by the Python code in this repository.</footer>
+<script>
+const CHARS = ["!", "\"", "#", "$", "%", "&", "'", "(", ")", "*", "+", ",", "-", ".", "/", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ":", ";", "<", "=", ">", "?", "@", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "[", "\\", "]", "^", "_", "`", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "{", "|", "}", "~", "¡", "¢", "£", "¤", "¥", "¦", "§", "¨", "©", "ª", "«", "¬", "®", "¯", "°", "±", "²", "³", "´", "µ", "¶", "·", "¸", "¹", "º", "»", "¼", "½", "¾", "¿", "À", "Á", "Â", "Ã", "Ä", "Å", "Æ", "Ç", "È", "É", "Ê", "Ë", "Ì", "Í", "Î", "Ï", "Ð", "Ñ", "Ò", "Ó", "Ô", "Õ", "Ö", "×", "Ø", "Ù", "Ú", "Û", "Ü", "Ý", "Þ", "ß", "à", "á", "â", "ã", "ä", "å", "æ", "ç", "è", "é", "ê", "ë", "ì", "í", "î", "ï", "ð", "ñ", "ò", "ó", "ô", "õ", "ö", "÷", "ø", "ù", "ú", "û", "ü", "ý", "þ", "ÿ", "ı", "Œ", "œ", "Š", "š", "Ÿ", "Ž", "ž", "ˆ", "ˇ", "˚", "˜", "–", "—", "‘", "’", "‚", "“", "”", "„", "•", "…", "‰", "‹", "›", "€", "™", "Δ", "Σ", "Ω", "θ", "λ", "π", "φ", "←", "↑", "→", "↓", "−", "√", "∞", "≈", "≠", "≤", "≥"], SEGMENT = ["!", "\"", "#", "$", "%", "&", "'", "(", ")", "*", "+", ",", "-", ".", "/", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ":", ";", "<", "=", ">", "?", "@", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "[", "\\", "]", "^", "_", "`", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "{", "|", "}", "~", "¢", "£", "¥", "¬", "¯", "°", "±", "´", "µ", "·", "À", "Á", "Â", "Ã", "Ä", "Å", "Æ", "Ç", "È", "É", "Ê", "Ë", "Ì", "Í", "Î", "Ï", "Ñ", "Ò", "Ó", "Ô", "Õ", "Ö", "×", "Ø", "Ù", "Ú", "Û", "Ü", "Ý", "ß", "à", "á", "â", "ã", "ä", "å", "æ", "ç", "è", "é", "ê", "ë", "ì", "í", "î", "ï", "ñ", "ò", "ó", "ô", "õ", "ö", "÷", "ø", "ù", "ú", "û", "ü", "ý", "ÿ", "ı", "Œ", "œ", "Š", "š", "Ÿ", "Ž", "ž", "–", "—", "‘", "’", "“", "”", "•", "…", "‹", "›", "€", "Δ", "Σ", "Ω", "λ", "π", "←", "↑", "→", "↓", "−", "≠"];
+const text = document.getElementById('text'), size = document.getElementById('size'), px = document.getElementById('px');
+const fonts = [...document.querySelectorAll('.font')];
+if (innerWidth < 640) size.value = 44;
+function show() {
+  for (const f of fonts) f.querySelector('.line').textContent = text.value || f.dataset.sample;
+  document.documentElement.style.setProperty('--size', size.value + 'px');
+  px.textContent = size.value + ' px';
+}
+text.addEventListener('input', show);
+size.addEventListener('input', show);
+for (const f of fonts) {
+  const b = f.querySelector('button'), g = f.querySelector('.glyphs');
+  b.addEventListener('click', () => {
+    if (!g.childElementCount) for (const c of (f.dataset.name === 'Segment' ? SEGMENT : CHARS)) g.appendChild(document.createElement('span')).textContent = c;
+    g.hidden = !g.hidden;
+    b.setAttribute('aria-expanded', String(!g.hidden));
+    b.textContent = g.hidden ? 'All characters' : 'Hide characters';
+  });
+}
+show();
+</script>
+</body>
+</html>
