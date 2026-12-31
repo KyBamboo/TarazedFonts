@@ -1,4 +1,4 @@
-"""Stroke engine: letters are centre-line skeletons, a font is a pen plus parameters.
+"""Stroke engine: letters are center-line skeletons, a font is a pen plus parameters.
 
 A glyph is a list of items (strokes, straight diagonals, dots, filled shapes).
 Nothing here is traced from an existing font; every outline is computed.
@@ -99,6 +99,17 @@ def quarter_cut(f, p0, p1, first, t):
         return [("C", a[1], a[2], a[3])]
     b = segs[1][-1]
     rem = math.dist(b, p1)
+    need = f.sh * .5 + f.X * .11        # half the mouth of a C or c
+    if f.corner == "rr" and rem < need:
+        axis = 0 if first == "v" else 1
+        c = segs[1]
+        lo, hi = 0.0, 1.0
+        for _ in range(20):
+            m = (lo + hi) / 2
+            q = split_cubic(segs[0][1], c[1], c[2], c[3], m)[0][3]
+            lo, hi = (m, hi) if abs(q[axis] - p1[axis]) > need else (lo, m)
+        a, _ = split_cubic(segs[0][1], c[1], c[2], c[3], max(.35, lo))
+        return [segs[0], ("C", a[1], a[2], a[3])]
     drop = min(f.drop, rem)
     if rem > 0:
         return segs[:2] + [("L", _lerp(b, p1, drop / rem))]
@@ -201,7 +212,7 @@ class Stroke:
 
     def qend(self, x, y, first, t=None):
         segs = quarter_cut(self.f, self.at, (x, y), first, self.f.ap if t is None else t)
-        if self.f.mod and self.pen is None:
+        if self.f.mod and self.pen is None and not getattr(self.f, "whole", False):
             self._hair([("M", self.at)] + segs)
             self.last = segs[-1][-1]
         else:
@@ -213,7 +224,7 @@ class Stroke:
         back = "h" if first == "v" else "v"
         segs = quarter_cut(self.f, (x1, y1), (x0, y0), back, self.f.ap if t is None else t)
         p, rev = reverse((x1, y1), segs)
-        if self.f.mod and self.pen is None:
+        if self.f.mod and self.pen is None and not getattr(self.f, "whole", False):
             self._hair([("M", p)] + rev)
             self.first = p
             self.segs.append(("M", (x1, y1)))
@@ -289,6 +300,14 @@ class Glyph:
         x0 = x - w - (L if "l" in sides else 0)
         x1 = x + w + (L if "r" in sides else 0)
         s = 1 if end == "b" else -1
+        if f.serif == "wedge":
+            rise = f.st * 1.9
+            tip = f.st * .16
+            pts = [(x0, y), (x1, y), (x1, y + s * tip)] if "r" in sides else [(x0, y), (x + w, y)]
+            pts += [(x + w, y + s * rise), (x - w, y + s * rise)]
+            pts += [(x0, y + s * tip)] if "l" in sides else [(x - w, y)]
+            self.poly(*pts)
+            return
         self.rect(x0, min(y, y + s * f.st), x1, max(y, y + s * f.st))
         if f.bracket:
             for side, xs, xe in (("l", x - w, x0), ("r", x + w, x1)):
@@ -368,7 +387,7 @@ class Glyph:
         return self
 
     def lines(self, along=False):
-        """Centre lines only, as (segments, closed).
+        """Center lines only, as (segments, closed).
 
         along=True keeps the slope of diagonals when their ends are pulled in.
         """
@@ -476,6 +495,9 @@ def stroke(segs, closed, sv, sh, ang=0.0, cap="butt", join="miter"):
             continue
         if _same(raster(path), want):
             return path
+    path = _clip(raw, Path(), PathOp.UNION)
+    if _same(raster(path), want, False):
+        return path
     raise RuntimeError("stroke clean-up failed")
 
 
@@ -529,10 +551,41 @@ def raster(path):
     return np.cumsum(d, axis=1)[:, :_NX] != 0
 
 
-def _same(got, want):
+def _same(got, want, strict=True):
+    """Do two rasters agree? A single row grazing a flat curve does not count."""
     bad = got != want
-    run = bad[:, :-3] & bad[:, 1:-2] & bad[:, 2:-1] & bad[:, 3:]
-    return not run.any()
+    run = bad[:, :-2] & bad[:, 1:-1] & bad[:, 2:]
+    rows = run.any(axis=1).sum()
+    if not rows:
+        return True
+    longest = run.sum(axis=1).max() + 2
+    return rows <= (1 if strict else 2) and longest <= (5 if strict else 9)
+
+
+def _clip(a, b, kind):
+    """Fallback on flattened outlines when the curve library cannot cope."""
+    import pyclipper
+    S = 64
+    pc = pyclipper.Pyclipper()
+    for p, role in ((a, pyclipper.PT_SUBJECT), (b, pyclipper.PT_CLIP)):
+        for c in flatten(p, 7):
+            q = [(round(x * S), round(y * S)) for x, y in c]
+            if len(set(q)) > 2:
+                try:
+                    pc.AddPath(q, role, True)
+                except pyclipper.ClipperException:
+                    pass
+    how = {PathOp.UNION: pyclipper.CT_UNION, PathOp.DIFFERENCE: pyclipper.CT_DIFFERENCE, PathOp.INTERSECTION: pyclipper.CT_INTERSECTION}[kind]
+    out = Path()
+    pen = out.getPen()
+    for c in pc.Execute(how, pyclipper.PFT_NONZERO, pyclipper.PFT_NONZERO):
+        c = [(x / S, y / S) for x, y in pyclipper.CleanPolygon(c, 12)]
+        if len(c) > 2:
+            pen.moveTo(c[0])
+            for q in c[1:]:
+                pen.lineTo(q)
+            pen.closePath()
+    return out
 
 
 def _checked(a, b, kind, want):
@@ -546,7 +599,13 @@ def _checked(a, b, kind, want):
         got = raster(out)
         if _same(got, want):
             return out
-        best = best or out
+        if best is None and _same(got, want, False):
+            best = out
+    if best is not None:
+        return best
+    out = _clip(a, b, kind)
+    if _same(raster(out), want, False):
+        return out
     raise RuntimeError("boolean operation failed")
 
 

@@ -2,7 +2,7 @@
 """Build every Tarazed font.
 
     pip install -r requirements.txt
-    python build.py               all twenty
+    python build.py               all one hundred (a few minutes)
     python build.py Sans Trace    just these
 """
 import sys
@@ -13,19 +13,19 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from tarazed import fontfile                                    # noqa: E402
-from tarazed.catalog import FONTS, META, PREFIX, make           # noqa: E402
+from tarazed.catalog import FONTS, HINTED, META, PREFIX, label, make    # noqa: E402
 
 
 def build(name):
-    sample, blurb, hint = FONTS[name]
+    blurb = FONTS[name][1]
     glyphs, extra, fea, kern, metrics, mono, italic = make(name)
     stem = f"{PREFIX}{name}-Regular"
     ttf = ROOT / "fonts" / "ttf" / f"{stem}.ttf"
     web = ROOT / "fonts" / "webfonts" / f"{stem}.woff2"
     for p in (ttf, web):
         p.parent.mkdir(parents=True, exist_ok=True)
-    fontfile.build(ttf, f"{PREFIX} {name}", dict(META, description=blurb), glyphs, extra, fea, kern, metrics, mono, italic=italic)
-    if hint:
+    fontfile.build(ttf, f"{PREFIX} {label(name)}", dict(META, description=blurb), glyphs, extra, fea, kern, metrics, mono, italic=italic)
+    if name in HINTED:
         try:
             from ttfautohint import ttfautohint
             ttfautohint(in_file=str(ttf), out_file=str(ttf) + ".tmp", no_info=True)
@@ -43,4 +43,4 @@ if __name__ == "__main__":
         sys.exit(f"Unknown font: {', '.join(unknown)}. Choose from {', '.join(FONTS)}")
     with ProcessPoolExecutor() as pool:
         for name, n, a, b in pool.map(build, names):
-            print(f"{PREFIX} {name:<12} {n:>4} glyphs   ttf {a / 1024:6.1f} KB   woff2 {b / 1024:6.1f} KB")
+            print(f"{PREFIX} {name:<14} {n:>4} glyphs   ttf {a / 1024:6.1f} KB   woff2 {b / 1024:6.1f} KB")

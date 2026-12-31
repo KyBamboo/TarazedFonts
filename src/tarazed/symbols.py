@@ -47,7 +47,7 @@ def line(g, k, *pts):
 # ---------------------------------------------------------------- points and quotes
 
 def _tick(g, f, x, y, s=None):
-    """Comma or apostrophe; (x, y) is the dot centre."""
+    """Comma or apostrophe; (x, y) is the dot center."""
     s = s or f.ds
     if f.cap != "butt" and f.sv > 100:
         k = .92
@@ -921,7 +921,7 @@ def _thorn(g, f):
 # ---------------------------------------------------------------- accents
 
 def mark(f, name, cap=False):
-    """Accent centred on x=0 with its foot at y=0; returns (glyph, height)."""
+    """Accent centerd on x=0 with its foot at y=0; returns (glyph, height)."""
     k = .82 if f.sv <= 110 else .62
     u = lite(f, k, k=.5523 if f.corner == "super" else f.k, r=min(f.r, 60))
     g = Glyph(u)

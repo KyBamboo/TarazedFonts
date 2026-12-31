@@ -9,7 +9,7 @@ from fontTools.pens.roundingPen import RoundingPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import newTable
 
-VERSION = "1.000"
+VERSION = "1.100"
 UPM = 1000
 
 
@@ -70,7 +70,7 @@ def build(out, family, meta, glyphs, extra=None, features="", kern=None, metrics
     }, mac=False)
     ymax = max([getattr(glyf[n], "yMax", 0) or 0 for n in order if glyf[n].numberOfContours])
     ymin = min([getattr(glyf[n], "yMin", 0) or 0 for n in order if glyf[n].numberOfContours])
-    fb.setupOS2(version=4, usWeightClass=weight, usWidthClass=5, fsType=0, fsSelection=0x40 | 0x80, achVendID=meta["vendor"],
+    fb.setupOS2(version=4, usWeightClass=weight, usWidthClass=5, fsType=0, fsSelection=0x40 | 0x80 | 0x100, achVendID=meta["vendor"],
                 sTypoAscender=m["asc"], sTypoDescender=m["desc"], sTypoLineGap=0, usWinAscent=max(m["asc"], ymax), usWinDescent=max(-m["desc"], -ymin),
                 sxHeight=int(m["X"]), sCapHeight=int(m["H"]), xAvgCharWidth=int(sum(adv.values()) / len(adv)),
                 yStrikeoutPosition=int(m["X"] * .55), yStrikeoutSize=60, ySubscriptXSize=600, ySubscriptYSize=600, ySubscriptYOffset=100,

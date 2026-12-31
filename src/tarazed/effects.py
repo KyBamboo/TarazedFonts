@@ -6,7 +6,7 @@ from pathops import LineCap, LineJoin, Path
 from .engine import (both, circle, flatten, item_path, minus, outline, polygon, split_cubic, stroke, sweep, transform, union)
 
 
-# ---------------------------------------------------------------- centre-line helpers
+# ---------------------------------------------------------------- center-line helpers
 
 def poly_of(segs, n=10):
     out, cur = [], None
@@ -37,7 +37,7 @@ def poly_dist(p, poly):
 
 
 def free_ends(lines, tol, own=0):
-    """For each open centre line: is its (start, end) clear of every other line?
+    """For each open center line: is its (start, end) clear of every other line?
 
     own > 0 also checks the line against itself beyond that distance from the end.
     """
@@ -69,7 +69,7 @@ def seg_len(p, s):
 
 
 def trim_end(segs, m):
-    """Shorten a centre line at its end by length m."""
+    """Shorten a center line at its end by length m."""
     segs = list(segs)
     while m > 0 and len(segs) > 1:
         p = segs[-2][-1]
@@ -204,6 +204,9 @@ def stencil(g, f, ch):
         hi = (top + 30 if base.isupper() or base in "aegosunmqpr0123456789" else 900) if hi is None else hi
         cuts.append(polygon([(x - GAP / 2, lo), (x + GAP / 2, lo), (x + GAP / 2, hi), (x - GAP / 2, hi)]))
 
+    if f.serif and base in "BDEFKLPRÞþbhkpnmrNMßdqau":
+        x0 += f.sl if base not in "dqau" else 0
+        x1 -= f.sl if base in "NMdqau" else 0
     s = f.sv * (f.heavy if base in "Mm" else 1)
     mid = (x0 + x1) / 2
     if base in AFTER:

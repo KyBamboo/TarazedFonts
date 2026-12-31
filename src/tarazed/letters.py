@@ -1,7 +1,7 @@
 """Letter skeletons shared by the parametric fonts.
 
-Coordinates: w is the outline width, l and r the centre lines of the outer
-stems, b and t the centre lines of bottom and top bars.
+Coordinates: w is the outline width, l and r the center lines of the outer
+stems, b and t the center lines of bottom and top bars.
 """
 import math
 
@@ -318,7 +318,7 @@ def _U(g, f):
     w, l, r, b, t = dims(f, "U", f.H)
     y, mid = f.H * .34, w / 2
     g.ser(l, f.H, "t")
-    if f.mod:
+    if f.mod and not getattr(f, "whole", False):
         r = w - f.thin / 2
         g.p().M(l, f.H).L(l, y).q(mid, b - f.O, "v")
         g.p(pen="T").M(mid, b - f.O).q(r, y, "h").L(r, f.H)
@@ -508,7 +508,7 @@ def _g(g, f):
 
 
 def _g2(g, f, w):
-    """Two-storey g for the high-contrast serif."""
+    """Two-story g for the high-contrast serif."""
     X, D, sh = f.X, f.D, f.sh
     l, r = f.sv / 2 + w * .06, w * .80 - f.sv / 2
     y0 = X * .36
@@ -730,7 +730,7 @@ def _y(g, f):
     x1 = w - c
     xd = mid - (x1 - mid) * (-D) / X
     if f.cap != "butt":
-        # one long arm, one short arm meeting it on the centre line
+        # one long arm, one short arm meeting it on the center line
         g.p().M(x1, X - f.e).L(xd + (mid - xd) * .15, D + f.e)
         q = .06
         g.p().M(a, X - f.e).L(mid + (x1 - mid) * q, X * q)
